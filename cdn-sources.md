@@ -12,7 +12,7 @@ a page on the vendor's own site behind it.
 | Provider | What we look for | Documented at |
 | :-- | :-- | :-- |
 | Cloudflare | `cf-ray`, `server: cloudflare`, `.cloudflare.net` | [HTTP headers](https://developers.cloudflare.com/fundamentals/reference/http-headers/), [Pages headers](https://developers.cloudflare.com/pages/configuration/serving-pages/), [partial setup](https://developers.cloudflare.com/dns/zone-setups/partial-setup/setup/) |
-| Amazon CloudFront | `x-amz-cf-id`, `x-amz-cf-pop`, `via: cloudfront`, `.cloudfront.net` | [response behavior](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html), [alternate domain names](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html) |
+| Amazon CloudFront | `x-amz-cf-id`, `x-amz-cf-pop`, `via: cloudfront`, `.cloudfront.net` | [Request and Response Behavior for Custom Origins](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html), [alternate domain names](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html) |
 | Amazon (AWS origin) | `.elb.amazonaws.com` | [domain names with a load balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/using-domain-names-with-elb.html) |
 | Fastly | `x-served-by`, `.fastly.net` | [X-Served-By](https://www.fastly.com/documentation/reference/http/http-headers/X-Served-By), [CNAME records](https://www.fastly.com/documentation/guides/getting-started/domains/working-with-domains/working-with-cname-records-and-your-dns-provider) |
 | Akamai | `server: akamai`, `.edgekey.net`, `.edgesuite.net`, `.akamaized.net`, `.akamaiedge.net` | [debug headers](https://techdocs.akamai.com/edgeworkers/docs/standard-debug-header-details), [edge hostnames](https://techdocs.akamai.com/property-mgr/reference/modify-property-hostnames) |
@@ -53,5 +53,7 @@ What is being measured, as opposed to how the network is named:
 
 - [NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/final). ML-KEM, the key
   encapsulation mechanism.
-- [draft-ietf-tls-ecdhe-mlkem](https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/).
-  X25519MLKEM768, the hybrid TLS 1.3 group combining X25519 with ML-KEM-768.
+- [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024), *Post-Quantum Traditional
+  (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3*, August 2026. This is the
+  published form of `draft-ietf-tls-ecdhe-mlkem`. It registers X25519MLKEM768, the
+  hybrid TLS 1.3 group combining X25519 with ML-KEM-768, at codepoint 0x11EC.
