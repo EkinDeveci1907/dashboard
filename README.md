@@ -1,5 +1,7 @@
 # PQC Deployment Monitor
 
+[![rebuild](https://github.com/EkinDeveci1907/dashboard/actions/workflows/rebuild.yml/badge.svg)](https://github.com/EkinDeveci1907/dashboard/actions/workflows/rebuild.yml)
+
 A public dashboard tracking how fast post-quantum cryptography is reaching public
 websites. It makes one TLS handshake to each of 2,761 domains across 34 countries
 and territories, Canada being the focus, and records four things: the TLS version,
