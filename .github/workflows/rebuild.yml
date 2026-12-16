@@ -1,0 +1,20 @@
+# Rebuilds every summary from the scan files in data/ and fails if any number
+# comes out different from what is committed.
+name: rebuild
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 aggregate.py
+      - run: python3 toplist_report.py
+      - run: git diff --exit-code
